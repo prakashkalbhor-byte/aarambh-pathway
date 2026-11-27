@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { ComponentType } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Route } from "./registration";
@@ -7,7 +8,7 @@ import { Route } from "./registration";
 // component carries it and uses only useState (no router hooks), so we can
 // render it standalone. Casting through the route options keeps this resilient
 // to the file-based-routing wrapper.
-const Registration = (Route.options as { component: () => React.ReactNode }).component;
+const Registration = (Route.options as unknown as { component: ComponentType }).component;
 
 function renderStepper() {
   return render(<Registration />);

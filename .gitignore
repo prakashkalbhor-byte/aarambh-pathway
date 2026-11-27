@@ -21,6 +21,11 @@ coverage
 .wrangler/
 .dev.vars
 
+# Local env (secrets)
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
